@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2026 EFANCY LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+  <title>Last Bonus Day</title>
+  <style>* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --ink: #172b49;
+  --teal: #006458;
+  --navy: #193454;
+  --mute: #4d606b;
+  --line: #c9d2d2;
+  --orange: #ffcf67;
+  --paper: #fffef9;
+}
+body {
+  margin: 0;
+  background: #f6f4eb;
+  color: var(--ink);
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 1100px;
+  width: 92%;
+  margin: auto;
+}
+header,
+.mark,
+.between,
+.turn,
+.intro,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  padding: 18px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.mark {
+  justify-content: start;
+  font-weight: 830;
+  letter-spacing: -0.9px;
+  font-size: 21px;
+  line-height: 1.1;
+}
+.mark svg {
+  flex: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+button {
+  cursor: pointer;
+  font-weight: 670;
+  background: var(--paper);
+  border: 1px solid #81909a;
+  border-radius: 8px;
+  padding: 7px 12px;
+  min-height: 38px;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+  color: #65727e;
+  border-color: var(--line);
+}
+button:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b33116;
+  outline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+#language {
+  font-size: 14px;
+  background: none;
+  border-radius: 22px;
+  flex: none;
+}
+.intro {
+  padding: 26px 0;
+  align-items: end;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+#latest {
+  font:
+    normal clamp(34px, 4.6vw, 65px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.046em;
+  text-wrap: balance;
+}
+h1 {
+  margin-top: 6px;
+}
+.eyebrow {
+  color: var(--teal);
+  font:
+    700 13px/1.35 ui-monospace,
+    "Courier New",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.note {
+  max-width: 34ch;
+  font-size: 16px;
+  color: var(--mute);
+  padding-bottom: 2px;
+}
+#workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 26px;
+  align-items: start;
+}
+.inputs,
+.output {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.inputs {
+  padding: clamp(16px, 2.5vw, 32px);
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.link {
+  border: 0;
+  background: none;
+  padding: 6px 2px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--teal);
+}
+.twins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.twins,
+fieldset {
+  margin: 23px 0 0;
+}
+label,
+legend {
+  font-weight: 680;
+  font-size: 15px;
+}
+fieldset,
+legend {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  background: white;
+  border: 1px solid #81909a;
+  border-radius: 8px;
+  padding: 9px;
+  margin-top: 7px;
+  font-size: 16px;
+  font-weight: 520;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+fieldset .week {
+  margin-top: 9px;
+}
+.week button {
+  font-size: 14px;
+  min-height: 43px;
+  padding: 0;
+  border-radius: 11px;
+}
+.week button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: white;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.hint,
+#today,
+.meta,
+#downloadStatus,
+footer {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.hint {
+  margin-top: 10px;
+}
+#today {
+  border-top: 1px dashed #a8b8b4;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.ticket {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 30px;
+  border-radius: 21px 21px 0 0;
+  color: white;
+  background: var(--navy);
+}
+.ticket:only-child,
+.ticket.error {
+  border-radius: 21px;
+}
+.ticket svg {
+  flex: none;
+  transform: rotate(8deg);
+}
+.ticket .eyebrow,
+#latest {
+  color: var(--orange);
+}
+#latest {
+  font-size: clamp(31px, 3.8vw, 48px);
+  margin: 4px 0;
+}
+#detail {
+  max-width: 46ch;
+  font-size: 15px;
+}
+.ticket.short .eyebrow,
+.ticket.short #latest {
+  color: #ffcfb7;
+}
+.paper {
+  padding: 19px clamp(16px, 2.3vw, 31px) 22px;
+}
+#list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#list span {
+  font-size: 14px;
+  font-weight: 710;
+  border-radius: 8px;
+  padding: 5px 10px;
+  background: #ffedbf;
+}
+.turn {
+  margin: 13px 0 6px;
+}
+.turn button {
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  padding: 2px 9px;
+  line-height: 1;
+  min-width: 39px;
+}
+.turn h3 {
+  font-size: 17px;
+}
+.names {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+.grid {
+  margin-top: 5px;
+  gap: 4px 6px;
+}
+.grid span,
+.grid button {
+  display: grid;
+  place-items: center;
+  min-height: 35px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+.grid span {
+  color: #65737b;
+}
+.grid button {
+  border: 1px solid #709e96;
+  border-radius: 9px;
+  background: #ebf6f1;
+  color: #164c44;
+  position: relative;
+}
+.grid button.chosen {
+  color: var(--ink);
+  background: var(--orange);
+  border: 2px solid var(--ink);
+  font-weight: 800;
+}
+.grid button[aria-pressed="true"] {
+  color: #7e2a1f;
+  border: 1px dashed #a6341e;
+  background: #fff0ed;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.meta {
+  margin-top: 7px;
+}
+#save {
+  background: var(--teal);
+  color: white;
+  width: 100%;
+  margin-top: 9px;
+  padding: 11px;
+  font-size: 16px;
+  border: none;
+  border-radius: 11px;
+}
+#downloadStatus:not(:empty) {
+  margin-top: 7px;
+}
+footer {
+  margin: 25px 0 38px;
+  padding-top: 15px;
+  border-top: 1px solid #abb7b7;
+  align-items: start;
+  flex-wrap: wrap;
+}
+footer strong {
+  color: var(--ink);
+}
+:lang(zh) h1,
+:lang(zh) #latest {
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0;
+  font-weight: 730;
+}
+:lang(zh) .note {
+  max-width: 21em;
+}
+@media (max-width: 940px) {
+  #workspace {
+    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+  }
+  .note,
+  :lang(zh) .note {
+    max-width: 100%;
+  }
+  .week {
+    gap: 5px;
+  }
+  .ticket {
+    padding: 21px;
+  }
+  .ticket svg {
+    width: 56px;
+  }
+  .twins {
+    gap: 9px;
+  }
+  .week button {
+    font-size: 13px;
+  }
+  input {
+    padding: 7px 5px;
+  }
+}
+@media (max-width: 805px) {
+  main,
+  header {
+    max-width: 555px;
+  }
+  #workspace {
+    display: block;
+  }
+  .output {
+    margin-top: 18px;
+  }
+  .intro {
+    padding: 20px 0;
+    gap: 8px;
+  }
+  .twins,
+  fieldset {
+    margin-top: 17px;
+  }
+  .mark {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .mark svg {
+    width: 31px;
+  }
+  .note {
+    font-size: 15px;
+  }
+  header {
+    padding: 10px 0;
+  }
+  .grid button {
+    font-size: 15px;
+    min-height: 39px;
+  }
+}
+@media (max-width: 365px) {
+  .inputs > .between + .twins {
+    grid-template-columns: 1fr;
+  }
+  .ticket svg {
+    width: 45px;
+  }
+  .week {
+    gap: 4px;
+  }
+  .week button {
+    font-size: 12px;
+  }
+  .grid button {
+    font-size: 15px;
+  }
+  #language {
+    padding: 3px 9px;
+  }
+}
+@media (forced-colors: active) {
+  button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+  .grid button.chosen {
+    border: 3px double Highlight;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  header,
+  #language,
+  #save,
+  #reset,
+  #calendarTip,
+  #downloadStatus,
+  .turn button,
+  footer {
+    display: none;
+  }
+  .ticket,
+  .ticket .eyebrow,
+  #latest {
+    color: #000;
+    background: #fff;
+  }
+  .ticket svg {
+    display: none;
+  }
+}</style>
+</head>
+<body>
+  <header>
+    <div class="mark"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffcd62" stroke="none"/><circle cx="20" cy="20" r="8" stroke-width="1.7"/><path d="M5 13v5q2 4 4 0v-5M7 13v14M31 22q0-8 3-9v14M32 22h2"/></svg>Last Bonus Day</div>
+    <button type="button" id="language" lang="zh-Hans">简体中文</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div><p class="eyebrow" data-i="small"></p><h1 data-i="head"></h1></div>
+      <p class="note" data-i="intro"></p>
+    </div>
+    <noscript>Enable JavaScript locally to calculate dates. 请在浏览器中开启 JavaScript。</noscript>
+    <div id="workspace" hidden>
+      <section class="inputs" aria-labelledby="terms">
+        <div class="between"><h2 id="terms" data-i="terms"></h2><button type="button" class="link" id="reset" data-i="reset"></button></div>
+        <div class="twins">
+          <label><span data-i="start"></span><input type="date" id="first" min="2000-01-01" max="2099-12-31" required></label>
+          <label><span data-i="end"></span><input type="date" id="end" min="2000-01-01" max="2099-12-31" required></label>
+        </div>
+        <fieldset><legend data-i="rules"></legend><div class="week" id="rules"></div></fieldset>
+        <fieldset><legend data-i="mine"></legend><div class="week" id="mine"></div></fieldset>
+        <div class="twins">
+          <label><span data-i="num"></span><input type="number" inputmode="numeric" id="visits" min="1" max="12" required></label>
+          <label><span data-i="gapLabel"></span><input type="number" inputmode="numeric" id="gap" min="1" max="31" required></label>
+        </div>
+        <p class="hint" data-i="hint"></p>
+        <p id="today"></p>
+      </section>
+      <section class="output" aria-label="Plan" id="output">
+        <div class="ticket">
+          <div role="status" aria-atomic="true">
+            <p class="eyebrow" id="flag"></p><h2 id="latest"></h2><p id="detail"></p>
+          </div>
+          <svg width="81" height="76" viewBox="0 0 93 82" fill="none" stroke="#ffe5a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 58h73l-8 7H19zM14 52a33 33 0 0 1 65 0z" fill="#fdc052" stroke="#fdc052"/>
+            <path d="M39 15a7 7 0 1 1 14 0M8 29l-5-5M80 16l4-7M65 11l2-7M23 16l-3-7M91 35l-6 1"/>
+            <path d="M25 44q3-10 13-14" stroke="#213661"/><path d="m30 74 30 0"/>
+          </svg>
+        </div>
+        <div class="paper" id="paper" hidden>
+          <div id="list"></div>
+          <p class="hint" id="legend" data-i="legend"></p>
+          <div class="turn">
+            <button id="prev" type="button"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button><h3 id="month" aria-live="polite"></h3><button id="next" type="button"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+          </div>
+          <div class="week names" aria-hidden="true" id="names"></div>
+          <div class="week grid" id="grid" role="group" aria-describedby="legend"></div>
+          <div class="between meta"><span id="skipCount"></span><button class="link" id="clear" data-i="clear"></button></div>
+          <button type="button" id="save" data-i="save"></button>
+          <p class="hint" id="calendarTip" data-i="calTip"></p>
+          <p id="downloadStatus" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <footer><strong data-i="cap"></strong><span data-i="privacy"></span></footer>
+  </main>
+  <script>"use strict";
+{
+// UTC day numbers are labels for calendar dates. No elapsed local hours.
+const DAY = 86400000;
+/** @param {number} n */
+function key(n) {
+  return new Date(n * DAY).toISOString().slice(0, 10);
+}
+/** @param {string} s */
+function numberOf(s) {
+  if (!/^20\d\d-\d\d-\d\d$/.test(s)) return NaN;
+  const n = Date.parse(s + "T00:00:00Z") / DAY;
+  return Number.isInteger(n) && key(n) === s ? n : NaN;
+}
+/** @param {Date} instant */
+function localDay(instant) {
+  return (
+    Date.UTC(instant.getFullYear(), instant.getMonth(), instant.getDate()) / DAY
+  );
+}
+/** @param {number} day */
+function weekday(day) {
+  return (day + 4) % 7;
+}
+
+/**
+ * At each step use the latest remaining date. Substituting it for the
+ * last date of any valid plan never disqualifies an earlier visit.
+ * Repeating this on the remaining prefix maximizes each date from the end.
+ * @param {number[]} days unique candidates in ascending order
+ * @param {number} gap minimum number of calendar days between dates
+ */
+function backward(days, gap) {
+  if (!Number.isInteger(gap) || gap < 1 || gap > 31) throw RangeError("gap");
+  const out = [];
+  let limit = Infinity;
+  for (let i = days.length - 1; i >= 0; i--) {
+    if (days[i] <= limit) {
+      out.push(days[i]);
+      limit = days[i] - gap;
+    }
+  }
+  return out.reverse();
+}
+
+/**
+ * @typedef {{first:string, end:string, today:number, desired:number, gap:number,
+ * allowed:Set<number>, available:Set<number>, blocked:Set<number>}} Options
+ * @typedef {{first:number, end:number, today:number, candidates:number[],
+ * capacity:number, missing:number, chosen:number[], desired:number, gap:number}} Schedule
+ * @param {Options} options
+ * @returns {Schedule | 'date' | 'order' | 'length' | 'visits' | 'gap' | 'expired' | 'days' | 'overlap'}
+ */
+function plan(options) {
+  const { today, desired, gap, allowed, available, blocked } = options;
+  const first = numberOf(options.first),
+    end = numberOf(options.end);
+  if (![first, end, today].every(Number.isInteger)) return "date";
+  if (end < first) return "order";
+  if (end - first >= 366) return "length";
+  if (!Number.isInteger(desired) || desired < 1 || desired > 12)
+    return "visits";
+  if (!Number.isInteger(gap) || gap < 1 || gap > 31) return "gap";
+  if (end < today) return "expired";
+  if (!allowed.size || !available.size) return "days";
+  if (![0, 1, 2, 3, 4, 5, 6].some((d) => allowed.has(d) && available.has(d)))
+    return "overlap";
+  const candidates = [];
+  for (let n = Math.max(first, today); n <= end; n++) {
+    if (allowed.has(weekday(n)) && available.has(weekday(n)) && !blocked.has(n))
+      candidates.push(n);
+  }
+  const dates = backward(candidates, gap);
+  return {
+    first,
+    end,
+    today,
+    candidates,
+    capacity: dates.length,
+    missing: Math.max(0, desired - dates.length),
+    chosen: dates.slice(-desired),
+    desired,
+    gap,
+  };
+}
+
+/** @param {Schedule} result @param {boolean} zh @param {Date} now @param {string} id */
+function calendar(result, zh, now, id) {
+  if (
+    result.missing ||
+    !result.chosen.length ||
+    result.chosen.length !== result.desired ||
+    result.chosen[0] < localDay(now) ||
+    !/^[A-Fa-f0-9]{32}$/.test(id)
+  )
+    throw Error("incomplete");
+  const out = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "CALSCALE:GREGORIAN",
+    "PRODID:-//EFANCY//Last Bonus Day//EN",
+  ];
+  const created = now.toISOString().split(".")[0].replace(/[-:]/g, "") + "Z";
+  for (const [i, n] of result.chosen.entries()) {
+    const title = zh ? "使用餐厅优惠券" : "Use restaurant bonus";
+    out.push(
+      "BEGIN:VEVENT",
+      "UID:" + id + "-" + i + "@last-bonus-day.invalid",
+      "DTSTAMP:" + created,
+      "DTSTART;VALUE=DATE:" + key(n).replaceAll("-", ""),
+      "DTEND;VALUE=DATE:" + key(n + 1).replaceAll("-", ""),
+      "SUMMARY:" + title + " (" + (i + 1) + "/" + result.desired + ")",
+      "TRANSP:TRANSPARENT",
+      "END:VEVENT",
+    );
+  }
+  return [...out, "END:VCALENDAR", ""].join("\r\n");
+}
+
+
+const labels = {
+  small: ["Restaurant bonuses", "餐厅优惠券"],
+  head: ["How late can you start?", "最迟哪天得去吃？"],
+  intro: [
+    "Enter one offer's dates. Work back from the deadline to fit the visits you actually have time for.",
+    "填入同一种优惠券的有效期，按你能去的时间，倒推出用完所有次数的最晚安排。",
+  ],
+  terms: ["Your window", "使用条件"],
+  reset: ["Reset", "重置"],
+  start: ["First valid day", "开始日期"],
+  end: ["Last valid day", "截止日期"],
+  rules: ["Days the offer works", "商家允许使用的日子"],
+  mine: ["Days you can go", "你有空的日子"],
+  num: ["Visits needed", "需要去几次"],
+  gapLabel: ["Days apart (min.)", "至少间隔几天"],
+  hint: [
+    "Count separate visits after any per-table limit. Use 1 for consecutive days or 7 for at least a week apart.",
+    "按每桌限用数量算出要去几次。填 1 可以连续两天去，填 7 表示至少间隔一周。",
+  ],
+  cap: ["Both dates included · up to 366 days", "包含首尾两天，最多 366 天"],
+  privacy: [
+    "Works offline. Nothing is saved when you close this page.",
+    "可以离线使用。关闭页面后，本工具不保留记录。",
+  ],
+  legend: [
+    "Outlined dates are the plan. Tap a date button to skip a holiday or a busy day. Tap again to bring it back.",
+    "粗框日期是建议安排。点击日期按钮可排除节假日或忙碌的日子，再点一次恢复。",
+  ],
+  clear: ["Restore all", "恢复全部日期"],
+  save: ["Save plan to calendar (.ics)", "下载日历文件 (.ics)"],
+  calTip: [
+    "Import once. All-day entries only, no alerts. Choose a calendar you trust and check the offer before going.",
+    "日历文件只需导入一次。生成全天日程，不含提醒。请选好日历，出发前核对门店条款。",
+  ],
+  date: [
+    "Choose two valid dates in 2000–2099.",
+    "请填写两个有效日期，年份限 2000 至 2099。",
+  ],
+  length: ["Use a window of 366 days or fewer.", "有效期不能超过 366 天。"],
+  order: [
+    "The last date must be on or after the first.",
+    "截止日期不能早于开始日期。",
+  ],
+  expired: [
+    "The last day is in the past on this device.",
+    "按设备时间，截止日期已过。",
+  ],
+  days: [
+    "Select at least one weekday in each row.",
+    "请在两行里各选至少一天。",
+  ],
+  overlap: [
+    "The two sets of weekdays have no day in common.",
+    "商家允许的日子与你有空的日子没有重合。",
+  ],
+  visits: [
+    "Enter a whole number of visits from 1 to 12.",
+    "次数须为 1 到 12 的整数。",
+  ],
+  gap: [
+    "Set the minimum gap to 1–31 whole days.",
+    "间隔须为 1 至 31 的整数天。",
+  ],
+};
+let zh = false;
+/** @param {string} en @param {string} cn */
+const tr = (en, cn) => (zh ? cn : en);
+/** @param {keyof typeof labels} name */
+const label = (name) => labels[name][zh ? 1 : 0];
+/** @param {string} id */
+const el = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
+/** @param {string} id */
+const field = (id) => /** @type {HTMLInputElement} */ (el(id));
+/** @param {string} id */
+const button = (id) => /** @type {HTMLButtonElement} */ (el(id));
+/** @param {string} id @param {string} text */
+function show(id, text) {
+  if (el(id).textContent !== text) el(id).textContent = text;
+}
+/** @param {number} n @param {Intl.DateTimeFormatOptions} opts */
+function stamp(n, opts) {
+  return new Intl.DateTimeFormat(tr("en-US", "zh-CN"), {
+    ...opts,
+    timeZone: "UTC",
+  }).format(n * 86400000);
+}
+/** @param {number} n */
+function monthId(n) {
+  const d = new Date(n * 86400000);
+  return d.getUTCFullYear() * 12 + d.getUTCMonth();
+}
+/** @param {number} i */
+function monthStart(i) {
+  return Date.UTC(Math.floor(i / 12), i % 12, 1) / 86400000;
+}
+const rules = new Set([0, 1, 2, 3, 4]);
+const mine = new Set([4, 6]);
+/** @type {Set<number>} */
+const skipped = new Set();
+let month = -1;
+let observed = localDay(new Date());
+/** @param {Set<number>} set @param {number} n */
+function flip(set, n) {
+  if (set.has(n)) set.delete(n);
+  else set.add(n);
+}
+function translate() {
+  document.documentElement.lang = tr("en", "zh-Hans");
+  show("language", tr("简体中文", "English"));
+  el("language").lang = tr("zh-Hans", "en");
+  for (const node of document.querySelectorAll("[data-i]")) {
+    node.textContent = label(
+      /** @type {keyof typeof labels} */ (node.getAttribute("data-i")),
+    );
+  }
+  el("output").setAttribute("aria-label", tr("Your plan", "日期安排"));
+  el("prev").setAttribute("aria-label", tr("Previous month", "上个月"));
+  el("next").setAttribute("aria-label", tr("Next month", "下个月"));
+  for (const id of ["rules", "mine", "names"]) {
+    const group = el(id);
+    group.replaceChildren();
+    for (let i = 0; i < 7; i++) {
+      const short = stamp(i + 3, { weekday: "short" });
+      if (id === "names") {
+        const s = document.createElement("span");
+        s.textContent = short;
+        group.append(s);
+        continue;
+      }
+      const set = id === "rules" ? rules : mine,
+        b = document.createElement("button");
+      b.type = "button";
+      b.textContent = short;
+      b.title = stamp(i + 3, { weekday: "long" });
+      b.setAttribute("aria-pressed", String(set.has(i)));
+      b.onclick = () => {
+        flip(set, i);
+        b.setAttribute("aria-pressed", String(set.has(i)));
+        render();
+      };
+      group.append(b);
+    }
+  }
+}
+function options() {
+  return {
+    first: field("first").value,
+    end: field("end").value,
+    today: localDay(new Date()),
+    desired: field("visits").valueAsNumber,
+    gap: field("gap").valueAsNumber,
+    allowed: rules,
+    available: mine,
+    blocked: skipped,
+  };
+}
+/** @param {import('./days.mjs').Schedule} schedule */
+function paint(schedule) {
+  const { first, end, today, chosen, candidates } = schedule;
+  const begin = Math.max(first, today),
+    last = monthId(end),
+    low = monthId(begin);
+  if (month < low || month > last)
+    month = chosen.length ? monthId(chosen[0]) : last;
+  const name = stamp(monthStart(month), { month: "long", year: "numeric" });
+  show("month", name);
+  const box = el("grid");
+  box.setAttribute("aria-label", name);
+  button("prev").disabled = month <= low;
+  button("next").disabled = month >= last;
+  box.replaceChildren();
+  for (let n = monthStart(month); n < monthStart(month + 1); n++) {
+    const on = chosen.includes(n);
+    const denied = skipped.has(n);
+    const active =
+      n >= begin && n <= end && rules.has(weekday(n)) && mine.has(weekday(n));
+    const tile = document.createElement(active ? "button" : "span");
+    tile.textContent = String(new Date(n * 86400000).getUTCDate());
+    if (n === monthStart(month))
+      tile.style.gridColumnStart = String(weekday(n) + 1);
+    if (tile instanceof HTMLButtonElement) {
+      tile.type = "button";
+      tile.id = "day" + n;
+      tile.setAttribute("aria-pressed", String(denied));
+      tile.setAttribute(
+        "aria-label",
+        tr("Skip ", "排除") +
+          stamp(n, { month: "long", day: "numeric", weekday: "long" }) +
+          (on ? tr(", planned", "，计划中") : ""),
+      );
+      if (on) tile.className = "chosen";
+      tile.onclick = () => {
+        flip(skipped, n);
+        render();
+        document.getElementById(tile.id)?.focus({ preventScroll: true });
+      };
+    } else tile.setAttribute("aria-hidden", "true");
+    box.append(tile);
+  }
+  const excluded = Array.from(skipped).filter(
+    (n) =>
+      n >= begin && n <= end && rules.has(weekday(n)) && mine.has(weekday(n)),
+  ).length;
+  const total = candidates.length;
+  show(
+    "skipCount",
+    tr(
+      total + " available · " + excluded + " skipped",
+      "可选 " + total + " 天 · 排除 " + excluded + " 天",
+    ),
+  );
+  if (skipped.size > excluded)
+    el("skipCount").append(
+      tr(
+        " · " + (skipped.size - excluded) + " outside current choices",
+        " · 另有 " + (skipped.size - excluded) + " 天不在当前范围",
+      ),
+    );
+  button("clear").disabled = skipped.size === 0;
+}
+function render() {
+  const o = options();
+  observed = o.today;
+  const p = plan(o);
+  const ticket = /** @type {HTMLElement} */ (document.querySelector(".ticket"));
+  show(
+    "today",
+    tr(
+      "Defaults are an example. Counting from today, ",
+      "默认值仅作示例。从设备当前日期 ",
+    ) +
+      key(o.today) +
+      tr(
+        ". Check local hours and any blackout dates.",
+        " 起计算。请核对当地营业时间和不可用日期。",
+      ),
+  );
+  show("downloadStatus", "");
+  ticket.className = "ticket";
+  el("paper").hidden = typeof p === "string";
+  el("list").replaceChildren();
+  if (typeof p === "string") {
+    ticket.classList.add("error");
+    show("flag", tr("No plan", "暂时无法安排"));
+    show("latest", tr("Check the dates & days", "请核对设置"));
+    show("detail", label(p));
+    el("grid").replaceChildren();
+    return;
+  }
+  const miss = p.missing,
+    fit = miss === 0;
+  const first = p.chosen[0],
+    last = p.chosen.at(-1);
+  const fmt = /** @param {number} n */ (n) =>
+    stamp(n, { weekday: "short", day: "numeric", month: "short" });
+  if (fit && last !== undefined) {
+    const early = p.end - last;
+    show(
+      "flag",
+      p.desired === 1
+        ? tr("Last chance", "最后机会")
+        : tr("Start no later than", "最迟开始日期"),
+    );
+    show("latest", fmt(first));
+    show(
+      "detail",
+      tr(
+        "Last visit on " + key(last) + ". ",
+        "最后一次安排在 " + key(last) + "。",
+      ) +
+        (early
+          ? tr(
+              early + (early === 1 ? " day" : " days") + " before expiry.",
+              "比截止日早 " + early + " 天。",
+            )
+          : tr("That’s the expiry date.", "当天就是截止日。")),
+    );
+  } else {
+    ticket.classList.add("short");
+    show("flag", tr("Too few dates", "日期不足"));
+    show(
+      "latest",
+      tr(
+        p.capacity + " of " + p.desired + " fit",
+        "只能安排 " + p.capacity + " / " + p.desired + " 次",
+      ),
+    );
+    show(
+      "detail",
+      tr(
+        "Short by " +
+          miss +
+          (miss === 1 ? " visit." : " visits.") +
+          " Check skipped days and spacing.",
+        "还差 " + miss + " 次。请核对排除的日期和间隔。",
+      ),
+    );
+  }
+  for (const n of p.chosen) {
+    const chip = document.createElement("span");
+    chip.textContent = stamp(n, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+    el("list").append(chip);
+  }
+  el("list").hidden = !p.chosen.length;
+  el("save").hidden = el("calendarTip").hidden = !fit;
+  paint(p);
+}
+function reset() {
+  const today = localDay(new Date());
+  field("first").value = key(today);
+  field("end").value = key(today + 35);
+  field("visits").value = "2";
+  field("gap").value = "7";
+  skipped.clear();
+  rules.clear();
+  mine.clear();
+  for (const n of [0, 1, 2, 3, 4]) rules.add(n);
+  for (const n of [4, 6]) mine.add(n);
+  month = -1;
+  translate();
+  render();
+}
+el("language").onclick = () => {
+  zh = !zh;
+  translate();
+  render();
+};
+el("reset").onclick = reset;
+el("clear").onclick = () => {
+  skipped.clear();
+  render();
+};
+el("prev").onclick = () => {
+  month--;
+  render();
+  if (button("prev").disabled) button("next").focus({ preventScroll: true });
+};
+el("next").onclick = () => {
+  month++;
+  render();
+  if (button("next").disabled) button("prev").focus({ preventScroll: true });
+};
+for (const id of ["first", "end", "gap", "visits"])
+  field(id).oninput = () => {
+    month = -1;
+    render();
+  };
+el("save").onclick = () => {
+  const o = options();
+  if (o.today !== observed) {
+    render();
+    show(
+      "downloadStatus",
+      tr(
+        "The date changed. Review the plan and try again.",
+        "日期已变，请重新核对安排。",
+      ),
+    );
+    return;
+  }
+  const p = plan(o);
+  if (typeof p === "string" || p.chosen.length < p.desired) {
+    render();
+    return;
+  }
+  try {
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) =>
+      x.toString(16).padStart(2, "0"),
+    ).join("");
+    const data = calendar(p, zh, new Date(), id);
+    const url = URL.createObjectURL(
+      new Blob([data], { type: "text/calendar;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "last-bonus-day.ics";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    show(
+      "downloadStatus",
+      tr(
+        "Calendar file prepared. Import it once to avoid duplicates.",
+        "日历文件已生成。只需导入一次，避免重复。",
+      ),
+    );
+  } catch {
+    show(
+      "downloadStatus",
+      tr(
+        "Unable to create a file here. Copy the dates above.",
+        "未能生成文件，请手动记录上方日期。",
+      ),
+    );
+  }
+};
+function refresh() {
+  if (localDay(new Date()) !== observed) render();
+}
+window.addEventListener("focus", refresh);
+document.addEventListener("visibilitychange", refresh);
+setInterval(refresh, 30000);
+reset();
+el("workspace").hidden = false;
+}</script>
+</body>
+</html>

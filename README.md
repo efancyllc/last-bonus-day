@@ -2,7 +2,7 @@
 
 **Your voucher says Sunday, January 31. You can only go on Thursdays. With two visits left, your real deadline is Thursday, January 21.**
 
-[Download the one-file planner](https://github.com/efancyllc/last-bonus-day/releases/latest/download/last-bonus-day.html) and open it in a browser. Pick English or 简体中文. No install, account, tracking, network calls or stored card details.
+[Open the planner](https://efancyllc.github.io/last-bonus-day/) or [download the one-file planner](https://github.com/efancyllc/last-bonus-day/releases/latest/download/last-bonus-day.html) and open it in a browser. Pick English or 简体中文. No install, account or stored card details. GitHub Pages serves the online copy. Calculations run locally with no tracking or additional network calls from the tool.
 
 ![An example for January 2027 with two eligible Thursdays highlighted, January 21 and 28](example.png)
 
@@ -18,7 +18,7 @@
 
 ## 中文说明
 
-下载上方的 HTML 文件，用浏览器打开，点击右上角的「简体中文」。同一组券如果需要分几次用，可以按自己的空闲日倒排。选中商家允许的星期和自己有空的星期，再点日期排除节假日。粗框是计划日期。次数排不下时会显示缺口，只能在全部排得下时下载日历。
+[打开网页版](https://efancyllc.github.io/last-bonus-day/)，点右上角的「简体中文」。也可以下载 HTML 文件，用浏览器离线打开。同一组券如果需要分几次用，可以按自己的空闲日倒排。选中商家允许的星期和自己有空的星期，再点日期排除节假日。粗框是计划日期。次数排不下时会显示缺口，只能在全部排得下时下载日历。
 
 例子里的券有效期到 2027 年 1 月 31 日，限周二到周四使用。自己只有周四和周六有空，需要去两次，至少间隔 7 天。最晚得在 1 月 21 日去第一次。假如 28 日去不了，第一次就要提前到 14 日。
 

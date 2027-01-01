@@ -36,6 +36,8 @@ Use one window of up to 366 inclusive days in 2000–2099, 1–12 visits, 1–31
 
 It intersects both weekday sets and removes skipped and past days. It takes the last possible date, cuts away the minimum gap, and repeats. Moving the final visit later can never push an earlier one out of a valid plan. Apply that observation to each remaining prefix to get the latest feasible start.
 
+[Why one hour can move your deadline back a week](notes/week.md) shows how to test this rule across a clock change. It includes a runnable example covering six time zones.
+
 With Node 24, run `node --test test.mjs` and `node build.mjs --check`. Run `node build.mjs` after changing the source in `src/`. There are no package dependencies. The test compares the schedule against every subset of a ten-day window for eight gap settings.
 
 Built by [EFANCY LLC](https://github.com/efancyllc) with OpenAI Codex. [MIT license](LICENSE).

@@ -79,6 +79,7 @@ button:hover:not(:disabled) {
   box-shadow: 0 0 0 2px var(--ink);
 }
 input:focus-visible,
+summary:focus-visible,
 button:focus-visible {
   outline: 3px solid #b33116;
   outline-offset: 3px;
@@ -349,6 +350,37 @@ footer {
   border: none;
   border-radius: 11px;
 }
+#split {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#split summary {
+  color: var(--teal);
+  cursor: pointer;
+  font-weight: 675;
+  padding: 12px 0;
+}
+#split p {
+  margin: 0 0 10px;
+}
+#files {
+  display: grid;
+  gap: 8px;
+}
+#files button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 10px 12px;
+  color: var(--navy);
+  font-size: 15px;
+  text-align: left;
+  min-height: 44px;
+}
+#files button span {
+  color: var(--teal);
+}
 #downloadStatus:not(:empty) {
   margin-top: 7px;
 }
@@ -476,6 +508,7 @@ footer strong {
   header,
   #language,
   #save,
+  #split,
   #reset,
   #calendarTip,
   #downloadStatus,

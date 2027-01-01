@@ -57,7 +57,12 @@
           <div class="between meta"><span id="skipCount"></span><button class="link" id="clear" data-i="clear"></button></div>
           <button type="button" id="save" data-i="save"></button>
           <p class="hint" id="calendarTip" data-i="calTip"></p>
-          <p id="downloadStatus" role="status"></p>
+          <details id="split" hidden>
+            <summary data-i="single"></summary>
+            <p class="hint" data-i="singleTip"></p>
+            <div id="files"></div>
+          </details>
+          <p id="downloadStatus" role="status" aria-atomic="true"></p>
         </div>
       </section>
     </div>

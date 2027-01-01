@@ -82,9 +82,14 @@ export function plan(options) {
   };
 }
 
-/** @param {Schedule} result @param {boolean} zh @param {Date} now @param {string} id */
-export function calendar(result, zh, now, id) {
+/** @param {Schedule} result @param {boolean} zh @param {Date} now @param {string} id
+ * @param {number} [visit] Zero-based visit in the complete schedule. */
+export function calendar(result, zh, now, id, visit) {
   if (
+    (visit !== undefined &&
+      (!Number.isInteger(visit) ||
+        visit < 0 ||
+        visit >= result.chosen.length)) ||
     result.missing ||
     !result.chosen.length ||
     result.chosen.length !== result.desired ||
@@ -100,6 +105,7 @@ export function calendar(result, zh, now, id) {
   ];
   const created = now.toISOString().split(".")[0].replace(/[-:]/g, "") + "Z";
   for (const [i, n] of result.chosen.entries()) {
+    if (visit !== undefined && visit !== i) continue;
     const title = zh ? "使用餐厅优惠券" : "Use restaurant bonus";
     out.push(
       "BEGIN:VEVENT",

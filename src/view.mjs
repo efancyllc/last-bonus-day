@@ -30,6 +30,11 @@ const labels = {
   ],
   clear: ["Restore all", "恢复全部日期"],
   save: ["Save plan to calendar (.ics)", "下载日历文件 (.ics)"],
+  single: ["Save one visit at a time", "按日期分别下载"],
+  singleTip: [
+    "If your calendar shows only the first visit, save each missing date below. Check for duplicates first. Prepared files still need to be imported.",
+    "若日历只显示第一次，请先核对已有日程，再逐个下载缺少的日期。文件生成后还需导入。",
+  ],
   calTip: [
     "Import once. All-day entries only, no alerts. Choose a calendar you trust and check the offer before going.",
     "日历文件只需导入一次。生成全天日程，不含提醒。请选好日历，出发前核对门店条款。",
@@ -220,6 +225,50 @@ function paint(schedule) {
     );
   button("clear").disabled = skipped.size === 0;
 }
+// Keep event identifiers consistent between the two export modes for this plan.
+let displayed = "";
+let exportId = "";
+/** @type {Set<number>} */
+const prepared = new Set();
+/** @param {number} index */
+function saveLabel(index) {
+  return prepared.has(index)
+    ? tr("Prepared · save again", "已生成 · 再下载")
+    : tr("Save .ics", "下载 .ics");
+}
+/** @param {number[]} dates */
+function offerFiles(dates) {
+  displayed = dates.join(",");
+  const group = el("files");
+  const section = /** @type {HTMLDetailsElement} */ (el("split"));
+  const focused = group.contains(document.activeElement);
+  group.replaceChildren();
+  section.hidden = dates.length < 2;
+  if (section.hidden) {
+    section.open = false;
+    if (focused) el("reset").focus();
+    return;
+  }
+  const captured = displayed;
+  dates.forEach((n, i) => {
+    const btn = document.createElement("button");
+    const format = document.createElement("span");
+    btn.type = "button";
+    const date = stamp(n, {
+      weekday: "short",
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+    format.textContent = saveLabel(i);
+    btn.append(date, format);
+    btn.onclick = () => {
+      if (btn.isConnected && captured === displayed) savePlan(i);
+    };
+    group.append(btn);
+  });
+  if (focused) section.querySelector("summary")?.focus();
+}
 function render() {
   const o = options();
   observed = o.today;
@@ -237,6 +286,12 @@ function render() {
         " 起计算。请核对当地营业时间和不可用日期。",
       ),
   );
+  const dates = typeof p === "string" || p.missing ? [] : p.chosen;
+  if (displayed !== dates.join(",")) {
+    exportId = "";
+    prepared.clear();
+  }
+  offerFiles(dates);
   show("downloadStatus", "");
   ticket.className = "ticket";
   el("paper").hidden = typeof p === "string";
@@ -318,6 +373,9 @@ function reset() {
   field("visits").value = "2";
   field("gap").value = "7";
   skipped.clear();
+  prepared.clear();
+  exportId = "";
+  el("split").removeAttribute("open");
   rules.clear();
   mine.clear();
   for (const n of [0, 1, 2, 3, 4]) rules.add(n);
@@ -351,7 +409,9 @@ for (const id of ["first", "end", "gap", "visits"])
     month = -1;
     render();
   };
-el("save").onclick = () => {
+el("save").onclick = () => savePlan();
+/** @param {number} [visit] */
+function savePlan(visit) {
   const o = options();
   if (o.today !== observed) {
     render();
@@ -365,31 +425,51 @@ el("save").onclick = () => {
     return;
   }
   const p = plan(o);
-  if (typeof p === "string" || p.chosen.length < p.desired) {
+  if (typeof p === "string" || p.missing || p.chosen.join(",") !== displayed) {
     render();
+    show(
+      "downloadStatus",
+      tr(
+        "Your plan changed. Review the new dates before saving.",
+        "安排已变，请核对新日期后再下载。",
+      ),
+    );
     return;
   }
   try {
-    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) =>
+    exportId ||= Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) =>
       x.toString(16).padStart(2, "0"),
     ).join("");
-    const data = calendar(p, zh, new Date(), id);
+    const data = calendar(p, zh, new Date(), exportId, visit);
+    const date = visit === undefined ? "" : key(p.chosen[visit]);
     const url = URL.createObjectURL(
       new Blob([data], { type: "text/calendar;charset=utf-8" }),
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = "last-bonus-day.ics";
+    link.download = date
+      ? "last-bonus-day-" + date + ".ics"
+      : "last-bonus-day.ics";
     document.body.append(link);
     link.click();
     link.remove();
+    if (visit !== undefined) {
+      prepared.add(visit);
+      const badge = el("files").children[visit]?.querySelector("span");
+      if (badge) badge.textContent = saveLabel(visit);
+    }
     setTimeout(() => URL.revokeObjectURL(url), 30000);
     show(
       "downloadStatus",
-      tr(
-        "Calendar file prepared. Import it once to avoid duplicates.",
-        "日历文件已生成。只需导入一次，避免重复。",
-      ),
+      date
+        ? tr(
+            "File prepared for " + date + ". Import this date once.",
+            date + " 的日历文件已生成。该日期只需导入一次。",
+          )
+        : tr(
+            "Calendar file prepared. Check each date after importing.",
+            "日历文件已生成，导入后请核对每一个日期。",
+          ),
     );
   } catch {
     show(
@@ -400,7 +480,7 @@ el("save").onclick = () => {
       ),
     );
   }
-};
+}
 function refresh() {
   if (localDay(new Date()) !== observed) render();
 }

@@ -14,6 +14,8 @@
 4. Tap a date to skip a blackout or a busy day. Tap it again to restore it. The latest plan updates including the other months. Skipped dates persist across edits until you restore them or reset.
 5. Save a complete plan as an optional calendar file. Import once into a calendar you trust. Each event is all day and marked free, without a programmed alarm. Set alerts in your calendar if needed. Later edits here cannot update previously imported dates.
 
+**If the calendar only shows one visit**, expand **Save one visit at a time** on a complete plan of two or more visits. Each button makes a file for the date shown, keeping the original visit number. For example, if only January 21 imported, save January 28 separately. “Prepared” means the page created the file. Check your calendar before importing anything again. This page cannot see what your calendar saved. The marker clears when the planned dates change, on reset or when you close the page.
+
 **Try the example.** In January 2027 the offer works Tuesday through Thursday and you can do Thursdays and Saturdays. Two visits a week apart fit on Jan 21 and Jan 28. Skip Jan 28 and both dates shift to Jan 14 and Jan 21. The app always starts from today's device date, so examples from the past only work in the included tests.
 
 ## 中文说明
@@ -23,6 +25,8 @@
 例子里的券有效期到 2027 年 1 月 31 日，限周二到周四使用。自己只有周四和周六有空，需要去两次，至少间隔 7 天。最晚得在 1 月 21 日去第一次。假如 28 日去不了，第一次就要提前到 14 日。
 
 网页不保存输入。日历是一次性导出，导入后请自行设置提醒。改动计划不会自动修改已导入的日程。
+
+如果日历只显示第一次，展开「按日期分别下载」，逐个补上缺少的日期。只有两次以上且全部排得下时才会显示这个选项。文件保留原来的次序。「已生成」只表示文件已准备好，本工具无法读取日历确认导入结果。请先检查日历，避免重复导入。安排的日期变化、重置或关闭网页后，标记会清除。
 
 ## Limits
 

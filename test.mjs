@@ -144,3 +144,48 @@ test("calendar is complete, date only, CRLF, two unique identifiers and short li
   assert.throws(() => calendar(pick({ desired: 5 }), false, time, id));
   assert.throws(() => calendar(pick(), false, time, id + "\n"));
 });
+test("a single visit preserves its date, event number, length and UID", () => {
+  const id = "a".repeat(32);
+  const now = new Date("2026-12-31T16:00:00Z");
+  for (const zh of [false, true]) {
+    for (const result of [
+      pick(),
+      pick({ first: "2028-02-22", end: "2028-02-29", available: all }),
+      pick({
+        first: "2027-12-20",
+        end: "2027-12-31",
+        desired: 12,
+        gap: 1,
+        available: all,
+        allowed: all,
+      }),
+    ]) {
+      const blocks = (raw) => raw.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g);
+      const together = blocks(calendar(result, zh, now, id));
+      assert.equal(together.length, result.desired);
+      result.chosen.forEach((day, i) => {
+        const raw = calendar(result, zh, now, id, i);
+        assert.deepEqual(blocks(raw), [together[i]]);
+        assert.ok(
+          raw.includes("DTSTART;VALUE=DATE:" + key(day).replaceAll("-", "")),
+        );
+        assert.ok(
+          raw.includes("DTEND;VALUE=DATE:" + key(day + 1).replaceAll("-", "")),
+        );
+        assert.ok(raw.includes("(" + (i + 1) + "/" + result.desired + ")"));
+        assert.ok(raw.endsWith("END:VCALENDAR\r\n"));
+      });
+    }
+  }
+  const single = pick({ desired: 1 });
+  assert.equal(
+    calendar(single, true, now, id),
+    calendar(single, true, now, id, 0),
+  );
+  for (const i of [-1, 2, 0.5, NaN, null, false, "1", []])
+    assert.throws(() => calendar(pick(), false, now, id, i));
+  assert.throws(() => calendar(pick({ desired: 5 }), false, now, id, 1));
+  assert.throws(() =>
+    calendar(pick(), false, new Date("2027-01-25T16:00:00Z"), id, 1),
+  );
+});
